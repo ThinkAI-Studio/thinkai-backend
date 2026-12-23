@@ -63,7 +63,8 @@ public class SemanticCacheService {
                         double[] cachedEmbedding = convertEmbedding(embeddingObj);
                         double similarity = cosineSimilarity(queryEmbedding, cachedEmbedding);
 
-                        if (similarity > SIMILARITY_THRESHOLD && similarity > bestSimilarity) {
+                        if (similarity > SIMILARITY_THRESHOLD && similarity > bestSimilarity
+                                && QuestionMatcher.sameQuestion(query, cachedQuery)) {
                             bestSimilarity = similarity;
                             bestMatch = new CachedResponse(
                                 (String) entry.get("response"),
